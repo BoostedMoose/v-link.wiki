@@ -1,5 +1,3 @@
-# CAN Bus integration
-
 The V-Link application displays information from your car like boost pressure, intake temp etc by requesting or intercepting data from the CAN bus. This page will give a short overview of the CAN message and how to configure v-link to request and display the CAN information in the app.
 
 ## Introduction
