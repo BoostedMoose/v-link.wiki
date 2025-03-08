@@ -32,16 +32,16 @@ The configuration file follows a structured JSON format. Below is an example:
 ],
 ```
 
-#### `enabled`<br> 
+`enabled`<br> 
 * Enable/disable the CAN bus interface. If you disable an interface, any associated sensors are not requested/intercepted.
 
-#### `bustype`<br> 
+`bustype`<br> 
 * Type of the CAN bus. 
 
-#### `channel`<br> 
+`channel`<br> 
 * The name of the CAM channel, can0, can1, etc.
 
-#### `bitrate`<br> 
+`bitrate`<br> 
 * The speed of the CAN bus. 
 
 
@@ -107,24 +107,24 @@ The configuration file follows a structured JSON format. Below is an example:
 }
 ```
 
-#### `rep_id`<br>
+`rep_id`<br>
 * The Reply ID of the CAN module. 
 
-#### `zero_message`<br> 
+`zero_message`<br> 
 * The (partial) message that's used to indicate no buttons are currently being pressed.
 
-#### `control_byte_count`<br> 
+`control_byte_count`<br> 
 * The amount of significant bytes that need to be matched to associate a CAN bus message with a given message. This needs to be the same as the amount of bytes in the button and joystick.
 * Example `BTN_ENTER`: Internal CAN message `0131726C#808C37D26000**203F**, bold is matched.
 
-#### `button`<br> 
+`button`<br> 
 * Key-value pairs of button names and associated CAN IDs. You can either enter a single CAN message (see `BTN_UP`) or multiple CAN messages (`BTN_BACK`) if multiple CAN IDs match to the same button.
 
-#### `joystick`<br> 
+`joystick`<br> 
 * Same as buttons 
 
-#### `click_timeout`<br> 
-* The amount of time (in milliseconds) before a click is registered 
+`click_timeout`<br> 
+* The amount of time (in milliseconds) before a click is registered
 
-#### `long_press_duration`<br> 
-* The amount of time (in milliseconds) before a second action is performed.
+`long_press_duration`<br> 
+* The amount of time (in milliseconds) before a second action is performed
