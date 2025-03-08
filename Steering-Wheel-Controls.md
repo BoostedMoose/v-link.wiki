@@ -1,6 +1,6 @@
 The V-Link app can be controlled using steering wheel controls. Depending on your car, the buttons communicate on the CAN- or LIN-bus. 
 
-To setup LIN-based steering wheel controls, stay on this page. Otherwise, check out the [Controls section of the CAN BUS integration page](CAN-Bus-Integration.md#controls).
+To setup LIN-based steering wheel controls, stay on this page. Otherwise, check out the [Controls section of the CAN BUS integration page](CAN-Bus-Integration#controls).
 
 # JSON File Configuration
 You can configure the LIN-bus integration in V-Link using the file `/v-link/backend/lin.json`.
