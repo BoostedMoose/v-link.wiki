@@ -1,10 +1,10 @@
 # V-Link Wiki
 * [Home][home]
 * [Installation][can]
-* [CAN Integration][can]
-* [LIN Integration][lin]
-* [ADC Integration][adc]
-* [RTI Integration][rti]
+* [CAN][can]
+* [LIN][lin]
+* [ADC][adc]
+* [RTI][rti]
 
 [home]: https://github.com/myproject/wiki/Home
 [installation]: https://github.com/myproject/wiki/Installation
