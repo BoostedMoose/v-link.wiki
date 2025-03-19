@@ -2,6 +2,10 @@ The V-Link app can be controlled using steering wheel controls. Depending on you
 
 To setup LIN-based steering wheel controls, stay on this page. Otherwise, check out the [Controls section of the CAN BUS integration page](CAN-Bus-Integration#controls).
 
+To use LIN you will need to connect the LIN Bus pin on the "ICM Connector A" behind the waterfall on P1 Volvos to the according pin on the HAT or through a LIN driver like the MCP 2004.
+
+ ![ICM_CONNECTOR_IMAGE](images/icm.png?raw=true "ICM PCB")
+
 # JSON File Configuration
 You can configure the LIN-bus integration in V-Link using the file `/v-link/backend/lin.json`.
 
