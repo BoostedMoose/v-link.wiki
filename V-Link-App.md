@@ -24,6 +24,8 @@ V-Link offers a feature that allows you to record your ECU data with timestamps 
 
 In order to look at your data after the drive, you can copy the json to a USB stick (it will be located in the Downloads folder of the Pi) and either use the Tool provided on the Website or plotter.py which is located in the /resources/tools folder of the repository. Using the standalone script is straight forward. Eventually you will need to install additional python packages.
 
+![JSON Tool](images/json-tool.png?raw=true "JSON Tool")
+
 `https://www.boostedmoose.de/json`
 
 `python plotter.py /dir/to/record.json`

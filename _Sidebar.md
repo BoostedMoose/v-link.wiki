@@ -8,6 +8,7 @@
 * [ADC][adc]
 * [RTI][rti]
 * [Audio][audio]
+* [Screen Mod][screen-mod]
 
 [home]: https://github.com/BoostedMoose/v-link/wiki/Home
 [installation]: https://github.com/BoostedMoose/v-link/wiki/Installation
@@ -18,3 +19,4 @@
 [adc]: https://github.com/BoostedMoose/v-link/wiki/ADC
 [rti]: https://github.com/BoostedMoose/v-link/wiki/RTI
 [audio]: https://github.com/BoostedMoose/v-link/wiki/Audio
+[screen-mod]: https://github.com/BoostedMoose/v-link/wiki/Screen-Mod
