@@ -2,6 +2,8 @@ This page should give an overview of the capabilities of the app so you can use 
 
 # Apple CarPlay / Android Auto
 
+![Carplay](images/carplay.png?raw=true "Carplay")
+
 V-Link uses node-carplay to feature Apple CarPlay / Android Auto through a third party "CarlinKit" Dongle. This dongle allows us to grab the stream of the device and display it in the app. There are several different types available. Below you can find a list of the ones that worked for us.
 
 - CPC200-CCPA
@@ -14,9 +16,16 @@ It is possible to configure the dongle to some extent. You can do this by direct
 
 By connecting the Raspberry to the car's interfaces we are able to display live ECU data on the screen. To do this you either need to connect to the CAN Bus or to an ADC interface (analog to digital). More information on that can be found in the individual sections of this wiki. Each value can be configured and changed to your liking. Currently there are 3 styles of Dashboards implemented:
 
-- Classic Automotive with round Dials
-- Race Inspired with lots of data
-- Charts for diagnostics and values over time
+
+![Classic Dash](images/classic.png?raw=true "Classic Dash")
+`Classic Automotive with round Dials`
+
+![Race Dash](images/race.png?raw=true "Race Dash")
+`Racing inspired with more data`
+
+![Chart Dash](images/charts.png?raw=true "Chart Dash")
+`Charts for diagnostics and values over time`
+
 
 # Data Recording
 
@@ -34,9 +43,10 @@ In order to look at your data after the drive, you can copy the json to a USB st
 
 The app features a rich user settings page. On here you can customize all values on the Dashboard, change the theme, restart, close and update the app and more. Settings will be stored in this location:
 
-`~/.config/v-link`
+![Settings](images/settings.png?raw=true "Settings")
 
-The configuration files inside the app folder are only templates!
+The configuration files inside the app folder are only templates. User settings are written to the folder below.
+`~/.config/v-link`
 
 # Extended Functionality
 
