@@ -14,7 +14,7 @@ It is possible to configure the dongle to some extent. You can do this by direct
 
 ### Disclaimer:
 
-*Apple, CarPlay, and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Android, Android Auto, and the Android Auto logo are trademarks of Google LLC. This website/app is not affiliated with, endorsed by, or sponsored by Apple Inc. or Google LLC. All images of CarPlay and Android Auto are for illustrative purposes only.*
+*Apple, CarPlay, and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Android, Android Auto, and the Android Auto logo are trademarks of Google LLC. This project is not affiliated with, endorsed by, or sponsored by Apple Inc. or Google LLC. All images of CarPlay and Android Auto are for illustrative purposes only.*
 
 # Live ECU Data
 

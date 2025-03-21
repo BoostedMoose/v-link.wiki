@@ -9,6 +9,7 @@
 * [RTI][rti]
 * [Audio][audio]
 * [Screen Mod][screen-mod]
+* [DIY Approach][diy]
 
 [home]: https://github.com/BoostedMoose/v-link/wiki/Home
 [installation]: https://github.com/BoostedMoose/v-link/wiki/Installation
@@ -20,3 +21,4 @@
 [rti]: https://github.com/BoostedMoose/v-link/wiki/RTI
 [audio]: https://github.com/BoostedMoose/v-link/wiki/Audio
 [screen-mod]: https://github.com/BoostedMoose/v-link/wiki/Screen-Mod
+[diy]: https://github.com/BoostedMoose/v-link/wiki/DIY
