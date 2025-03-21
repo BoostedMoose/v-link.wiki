@@ -12,6 +12,10 @@ V-Link uses node-carplay to feature Apple CarPlay / Android Auto through a third
 
 It is possible to configure the dongle to some extent. You can do this by directly connecting your phone to the wifi of the dongle. The password is usually "12345678" or "8888888". You then have to open a browser and connect to the IP of the dongle. On the settings page you can change the Donglename, Car info, some video settings etc. Some of those settings will be made available in the app soon.
 
+### Disclaimer:
+
+*Apple, CarPlay, and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Android, Android Auto, and the Android Auto logo are trademarks of Google LLC. This website/app is not affiliated with, endorsed by, or sponsored by Apple Inc. or Google LLC. All images of CarPlay and Android Auto are for illustrative purposes only.*
+
 # Live ECU Data
 
 By connecting the Raspberry to the car's interfaces we are able to display live ECU data on the screen. To do this you either need to connect to the CAN Bus or to an ADC interface (analog to digital). More information on that can be found in the individual sections of this wiki. Each value can be configured and changed to your liking. Currently there are 3 styles of Dashboards implemented:
@@ -41,11 +45,12 @@ In order to look at your data after the drive, you can copy the json to a USB st
 
 # Configurable Settings
 
-The app features a rich user settings page. On here you can customize all values on the Dashboard, change the theme, restart, close and update the app and more. Settings will be stored in this location:
+The app features a rich user settings page. On here you can customize all values on the Dashboard, change the theme, restart, close and update the app and more
 
 ![Settings](images/settings.png?raw=true "Settings")
 
 The configuration files inside the app folder are only templates. User settings are written to the folder below.
+
 `~/.config/v-link`
 
 # Extended Functionality
