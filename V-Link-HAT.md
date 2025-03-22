@@ -30,7 +30,7 @@ Below you can see the pinout.
 
 In the case of P1 Volvos you can connect the HAT to the CEM pins for power and CAN.
 
-![EWD SCHEMATIC](resources/schematics/cem.png?raw=true "EWD Schematic")
+![EWD SCHEMATIC](images/cem.png?raw=true "EWD Schematic")
 (Borrowed from the original Volvo Electronic Wiring Diagrams)
 
 
