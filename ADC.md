@@ -1,13 +1,15 @@
 Besides using CAN or LIN, V-Link is capable of showing analog data from 3rd party sensors.
 
 ## Introduction
-Using and ADC interface with V-Link is straightforward. Even more so when you have the V-Link HAT. Otherwise it will be necessary to connect an analog to digital converter to the I2C bus on GPIO 2 and 3. V-Link can show up to 4 different sensors. The HAT has a dedicated jumper that let's you convert one of the inputs to an input for an NTC thermistor. 
+Using an ADC interface with V-Link is straightforward, especially when you have the V-Link HAT. If you don’t have the HAT, you will need to connect an analog-to-digital converter to the I2C bus on GPIO 2 and 3. V-Link can support up to 4 different sensors. The HAT has a dedicated jumper that lets you convert one of the inputs to an input for an NTC thermistor.
 
 # JSON File Configuration
 You can configure the ADC integration in V-Link using the file `/v-link/backend/adc.json`. This JSON file is made up out of 2 parts: sensors and temperature. (WIP)
 
 ## Sensors
-Here you can define the engine parameters you want the app to retrieve/intercept from the CAN bus. As mentioned in the introduction, there are two ways to get the value for a given engine parameter. You can either set the sensor to `"type": "diagnostic"` or to `"type": "internal"`. If you set it to diagnostic. V-Link will send a request to the associated CAN-bus and update the value in V-Link using the response. For internal messages, V-Link only listens on the CAN bus and updates app-values accordingly.
+Here, you can define the engine parameters you want the app to retrieve/intercept from the CAN bus. As mentioned in the introduction, there are two ways to get the value for a given engine parameter. You can either set the sensor to "type": "diagnostic" or to "type": "internal".
+
+If you set it to "type": "diagnostic", V-Link will send a request to the associated CAN bus and update the value in V-Link using the response. For "type": "internal", V-Link simply listens on the CAN bus and updates the app values accordingly.
 
 You can add up to 4 sensors in the sensor information using the given format.
 
@@ -43,7 +45,7 @@ You can add up to 4 sensors in the sensor information using the given format.
 * Provided through the sensor datasheet. In this example, 0.5V refers to 0 psi and 4.5V refers to 1000 psi.
 
 ## Temperature
-As described above it is possible to connect a temperature sensor. On the HAT the input for this sensor is A0. The according I2C channel is P0. In the .json you need to configure the characteristics for your sensor according to the datasheet. The example shows the characteristics for a Bosch 0261230482 combined NTC sensor. You can use the template below to setup up other NTC thermistors:
+As described above, it is possible to connect a temperature sensor. On the HAT, the input for this sensor is A0, and the corresponding I2C channel is P0. In the .json file, you need to configure the characteristics for your sensor according to the datasheet. The example shows the characteristics for a Bosch 0261230482 combined NTC sensor. You can use the template below to set up other NTC thermistors:
 
 ```json
 "temperature": {

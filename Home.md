@@ -1,5 +1,6 @@
-# Welcome to the V-Link wiki!
+![HAT SCHEMATIC](images/layout.png?raw=true "HAT Schematic")
 
-Here you can find more information about the V-Link project, installation instructions and some more general information how to configure the app.
+## Welcome to the V-Link Wiki.
+Here you can find detailed installation instructions, tips for modifying the app and general information around the project.
 
-To navigate through the wiki, use the sidebar.
+To navigate through the wiki, simply use the sidebar.

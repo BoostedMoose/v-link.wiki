@@ -2,7 +2,7 @@ This page should give an overview of the capabilities of the HAT so you can use 
 
 # Features
 
-The V-Link HAT was developed out of necessity because similar products were not available or simply lacking features. Onboard are all functions that are relevant to communicate with your car.
+The V-Link HAT was developed out of necessity because similar products were either unavailable or lacked essential features. It includes all the functions needed to communicate with your car.
 
 - **Smart Ignition Logic** for safe shutdown which draws virtually no current in the OFF state
 - **Dual CAN Interface** for High- and Low-Speed CAN
@@ -48,10 +48,10 @@ The connections below are the bare minimum for the app to function properly:
 
 ### Note for Raspberry Pi 3 users:
 
-The Raspberry Pi 3 comes with only two UART ports. In order to use the RTI functionality you will need to place a jumper between GPIO4 and GPIO14 and short them together. Your GPIO pins won't be damaged through this and the signal arrives at the terminal of the HAT.
+The Raspberry Pi 3 has only two UART ports. To use the RTI functionality, you need to place a jumper between GPIO4 and GPIO14, shorting them together. This will not damage your GPIO pins, and the signal will arrive at the terminal of the HAT.
 
 # Overlays
 
-The HAT requires the custom Devicetree Overlays which are located [here](https://github.com/BoostedMoose/v-link/tree/master/resources/dtoverlays). When using the installer, these files will be downloaded automatically. If setting up everything manually, copy them over to this location:
+The HAT requires custom DeviceTree Overlays, which can be found [here](https://github.com/BoostedMoose/v-link/tree/master/resources/dtoverlays). When using the installer, these files will be downloaded automatically. If setting up everything manually, copy them over to this location:
 
 `/boot/firmware/overlays`

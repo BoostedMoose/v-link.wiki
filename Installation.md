@@ -6,7 +6,7 @@ On this page you find the instructions on how to install the App. Both for End-U
 
 # Normal Installation
 
-Installing V-Link is straight forward. All you need to do is to download the Install.sh from the current release and execute it. Simply run the following commands in a terminal:
+Installing V-Link is straightforward. All you need to do is download the Install.sh from the current release and execute it. Simply run the following commands in a terminal:
 
 ```
 wget "https://github.com/LRYMND/v-link/releases/download/v2.2.1/Install.sh"
@@ -16,20 +16,18 @@ sudo ./Install.sh
 
 ## What is being installed?
 
-The installer does multiple things in order to set up your Raspberry and save you from the struggle of doing it manually.
-In detail it does the following things:
+The installer performs several tasks to set up your Raspberry Pi and save you from the hassle of doing it manually. In detail, it does the following:
 
-- Download V-Link and unzip it to ~/v-link
-- Create virtual environment and install necessary python packages
-- Download and install custom DTOverlay for the V-Link HAT
-- Write config to /boot/firmware/config.txt
-- Create a service for autostarting the app
-- Set up permissions
+- Downloads V-Link and unzips it to ~/v-link
+- Creates a virtual environment and installs the necessary Python packages
+- Downloads and installs the custom DTOverlay for the V-Link HAT
+- Writes the config to /boot/firmware/config.txt
+- Creates a service to autostart the app
+- Sets up permissions
 
-Once you ran the installer and the Raspberry Pi was configured, it is not needed to run the Installer again!
-If you experience any issues with the app it can only be related to the files in the ~/v-link folder or your settings files.
+Once you've run the installer and the Raspberry Pi has been configured, there is no need to run the installer again! If you experience any issues with the app, they can only be related to the files in the ~/v-link folder or your settings files.
 
-In case you want to reinstall the app simply remove the existing files by running these commands:
+If you wish to reinstall the app, simply remove the existing files by running these commands:
 
 ```
 sudo rm -rf ~/v-link
@@ -38,8 +36,9 @@ sudo rm -rf ~/.config/v-link
 mkdir ~/v-link
 ```
 
-Afterwards you just need to download the .zip from the latest release again and unzip it to the ~/v-link folder that you created again with the last command.
-The only thing you are missing now are the python packages:
+Afterwards, you just need to download the .zip from the latest release again and unzip it into the ~/v-link folder that you created with the last command.
+
+The only thing you are missing now are the Python packages:
 
 ```
 cd ~/v-link
@@ -195,15 +194,15 @@ The app uses custom Devicetree Overlays. You can find them [here](https://github
 
 # Making changes
 
-Generally the app is divided into two parts: Frontend and Backend.
+The app is generally divided into two parts: the Frontend and the Backend.
 
-The Frontend is the interface that you see when you launch the app. It's a web-app running in a frameless chromium window. Files related to the frontend can be found in the according folder. The frontend is developed with React.JS.
+The Frontend is the interface you see when you launch the app. It's a web app running in a frameless Chromium window. Files related to the frontend can be found in the corresponding folder. The frontend is developed with React.js.
 
-The Backend is serving the frontend and does the low level communication with the Raspberry like talking to the HAT and the different modules. This is where all the data is being processes and passed around. The backend is written in python.
+The Backend serves the frontend and handles low-level communication with the Raspberry Pi, such as talking to the HAT and various modules. This is where all the data is processed and passed around. The backend is written in Python.
 
-The communication between backend and frontend is done through Socket.IO.
+Communication between the backend and frontend is done through Socket.IO.
 
-If you made any changes to the frontend you will be able to seem them directly when you run the app with the --vite flag. However, testing your app in production environment requires you to bundle it. For that you can find a handy script in the .dev folder of the repository. Using it will bundle your files in v-link/dist inside a .zip. You can then take the .zip to overwrite the files of the installed app in ~/v-link as described above.
+If you make any changes to the frontend, you will see them directly when you run the app with the --vite flag. However, testing your app in a production environment requires bundling it. You can find a handy script in the .dev folder of the repository. Using it will bundle your files into a .zip located in v-link/dist. You can then use this .zip to overwrite the files of the installed app in ~/v-link, as described above.
 
 # Uninstalling
 

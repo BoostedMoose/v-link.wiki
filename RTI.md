@@ -1,5 +1,6 @@
-V-Link is capable of controlling the mechanism of the Volvo P1 OEM RTI unit. The RTI takes a 5V serial input in order to drive the mechanism to open the screen. 
-In order to connect the RTI you will need to connect Pin 4 on the RTI with GPIO 4 on the Pi. Be aware that you will damage you GPIO pin if you connect the RTI directly. You will need an additional voltage level converter that raises the signal from the GPIO to 5V. The V-Link HAT has this integrated so you just need to hook up Pin 4 to the RTI pin on the HAT.
+V-Link is capable of controlling the mechanism of the Volvo P1 OEM RTI unit. The RTI requires a 5V serial input to drive the mechanism and open the screen.
+
+To connect the RTI, you will need to connect Pin 4 on the RTI to GPIO 4 on the Pi. Be aware that directly connecting the RTI could damage your GPIO pin. You will need an additional voltage level converter to raise the signal from the GPIO to 5V. The V-Link HAT has this integrated, so you only need to connect Pin 4 to the RTI pin on the HAT.
 
 ![RTI_CONNECTOR_IMAGE](images/rti.png?raw=true "RTI Connector")
 
