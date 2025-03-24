@@ -3,4 +3,4 @@ This project currently takes the approach of replacing the OEM screen from the R
 ![Display Mount](images/display.png?raw=true "Display Mount")
 
 # 3D Printable Display Mount
-A community member created a custom LCD bracket to neatly mount the screen onto the metal chassis of the RTI unit. The file for that can be found [here](https://github.com/BoostedMoose/v-link/tree/master/resources/lcd).
+The community "Geaksty" created a custom LCD bracket to neatly mount the screen onto the metal chassis of the RTI unit. The file for that can be found [here](https://github.com/BoostedMoose/v-link/tree/master/resources/lcd).
