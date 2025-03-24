@@ -7,7 +7,7 @@ Using an ADC interface with V-Link is straightforward, especially when you have 
 You can configure the ADC integration in V-Link using the file `/v-link/backend/adc.json`.
 
 ## Sensors
-Here, you can define the engine parameters you want the app to retrieve/intercept from the ADC interface. You can add up to 4 sensors using the template given below.
+Here, you can define the parameters you want the app to retrieve/intercept from the ADC interface. You can add up to 4 sensors using the template given below.
 
 ```json
 "sensors": {
