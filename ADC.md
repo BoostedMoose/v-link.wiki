@@ -39,62 +39,7 @@ You can add up to 4 sensors in the sensor information using the given format.
 * Define the start of the redline.
 
 `ntc`<br> 
-* Is it an ntc thermistor?
+* If you are connecting an NTC set this to true. NTC is supported on channel P0 / AN1.
 
 `characteristics`<br> 
 * Provided through the sensor datasheet. In this example, 0.5V refers to 0 psi and 4.5V refers to 1000 psi.
-
-## Temperature
-As described above, it is possible to connect a temperature sensor. On the HAT, the input for this sensor is A0, and the corresponding I2C channel is P0. In the .json file, you need to configure the characteristics for your sensor according to the datasheet. The example shows the characteristics for a Bosch 0261230482 combined NTC sensor. You can use the template below to set up other NTC thermistors:
-
-```json
-"temperature": {
-            "app_id": "oilt",
-            "label": "Oil Temperature",
-            "unit": "°C",
-            "min_value": 0,
-            "max_value": 140,
-            "limit_start": 120,
-            "ntc": true,
-            "channel": "P0",
-            "characteristic": {
-                "44864": -40,
-                "33676": -35,
-                "25524": -30,
-                "19525": -25,
-                "15067": -20,
-                "11724": -15,
-                "9195": -10,
-                "7266": -5,
-                "5784": 0,
-                "4636": 5,
-                "3740": 10,
-                "3037": 15,
-                "2480": 20,
-                "2038": 25,
-                "1683": 30,
-                "1398": 35,
-                "1167": 40,
-                "978.9": 45,
-                "825": 50,
-                "698.5": 55,
-                "594": 60,
-                "5072": 65,
-                "434.9": 70,
-                "374.3": 75,
-                "323.4": 80,
-                "280.4": 85,
-                "244": 90,
-                "213": 95,
-                "186.6": 100,
-                "164": 105,
-                "144.5": 110,
-                "127.8": 115,
-                "113.3": 120,
-                "100.7": 125,
-                "89.8": 130,
-                "80.2": 135,
-                "71.9": 140
-            }
-}
-```
