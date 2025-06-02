@@ -10,6 +10,7 @@
 * [Audio][audio]
 * [Screen Mod][screen-mod]
 * [DIY Approach][diy]
+* [Hardware Test][hardware-test]
 
 [home]: https://github.com/BoostedMoose/v-link/wiki/Home
 [installation]: https://github.com/BoostedMoose/v-link/wiki/Installation
@@ -22,3 +23,4 @@
 [audio]: https://github.com/BoostedMoose/v-link/wiki/Audio
 [screen-mod]: https://github.com/BoostedMoose/v-link/wiki/Screen-Mod
 [diy]: https://github.com/BoostedMoose/v-link/wiki/DIY
+[hardware-test]: https://github.com/BoostedMoose/v-link/wiki/Hardware-Test
