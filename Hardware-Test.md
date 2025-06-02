@@ -1,4 +1,4 @@
-The Hardware-Test script will alow you to test the V-Link HAT and if everything is working as intended.
+The Hardware-Test script will allow you to test the V-Link HAT and if everything is working as intended.
 
 ## Preparation
 To use the script you need to setup a few things:
