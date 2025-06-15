@@ -2,8 +2,10 @@ The V-Link app can be controlled using steering wheel controls. Depending on you
 
 To setup LIN-based steering wheel controls, stay on this page. Otherwise, check out the [Controls section of the CAN BUS integration page](CAN-Bus-Integration#controls).
 
-To use LIN you will need to connect the LIN Bus pin on the "ICM Connector A" behind the waterfall on P1 Volvos to the according pin on the HAT or through a LIN driver like the MCP 2004.
+To use LIN you will need to connect the LIN Bus pin that contains the steering wheel control messages (Usually connected to the Steering Wheel Module (SWM)) to the V-Link HAT or to a LIN transceiver like the MCP2004. In P1 Volvo's, connector A of the ICM (Infotainment Control Module) behind the the waterfall contains the steering wheel messages/commands and is easy to access.
 
+If you're not using the HAT and want to connect the MCP2004 to the Raspberry Pi, make sure to connect it through a 3v3 logic level converter to step the Tx signal down to 3.3V, to avoid damaging GPIO pins on your Raspberry Pi. It's also possible to connect the MCP2004 to an Arduino (Leonardo, Pro Micro) instead. These Arduino boards are inexpensive and run at 5V, so you don't need a logic level converter. The Arduino can convert/emulate the car's steering wheel controls into USB/HID keyboard presses which can ultimately control the V-Link app, CarPlay, Android Auto etc.
+ 
  ![ICM_CONNECTOR_IMAGE](images/icm.png?raw=true "ICM PCB")
 
 # JSON File Configuration

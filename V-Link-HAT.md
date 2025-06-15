@@ -12,7 +12,7 @@ The V-Link HAT was developed out of necessity because similar products were eith
 
 # Setup
 
-Connecting V-Link to the car is straight forward. The terminals provide all connections you need to make. The connector is of the type **Molex MiniFit Jr**.
+Connecting V-Link to the car is straightforward. The terminals provide all connections you need to make. The connector is of the type **Molex MiniFit Jr**.
 
 ## Overview
 
@@ -28,7 +28,7 @@ Below you can see the pinout.
 
 ## Connections
 
-In the case of P1 Volvos you can connect the HAT to the CEM pins for power and CAN.
+There are multiple ways to connect the HAT/Raspberry Pi to the car. In the case of P1 Volvos, the neatest way is connecting the HAT to the CEM pins for power and CAN. You could also connect it to another module's CAN pins (like a Climate Control Module connected on CAN for example), or to the OBD2 port which contains HS and LS CAN pins. In some cars, there is no communication on the CAN pins in the OBD2 port by default. (diagnostic relay K-Line)
 
 ![EWD SCHEMATIC](images/cem.png?raw=true "EWD Schematic")
 (Borrowed from the original Volvo Electronic Wiring Diagrams)
