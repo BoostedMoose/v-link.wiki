@@ -90,6 +90,8 @@ The configuration file follows a structured JSON format. Below is an example:
 If you want to control V-Link using the steering wheel buttons, you can configure the steering wheel controls integration here. <br>
 You will need to find the CAN reply ID of the module responsible for the steering wheel controls (usually the SWM) and sniff the CAN-messages to find which buttons correspond to what CAN ID.
 
+At the bottom of this page is a small overview of the CAN reply IDs for a given platform.
+
 The configuration file follows a structured JSON format. Below is an example:
 
 ```json
@@ -135,3 +137,14 @@ The configuration file follows a structured JSON format. Below is an example:
 
 `long_press_duration`<br> 
 * The amount of time (in milliseconds) before a second action is performed
+
+### CAN SWM Reply IDs
+
+**Volvo P2:**
+| Year | Reply ID |
+| -------- | ------- |
+| 99-00 | 0x00100066 | 
+| 00-01 | 0x00200066 |
+| 02 | 0x00400066 |
+| 03-04 | 0x00404066 |
+| 05+ | 0x0131726C |
