@@ -9,7 +9,8 @@ On this page you find the instructions on how to install the App. Both for End-U
 Installing V-Link is straightforward. All you need to do is download the Install.sh from the current release and execute it. Simply run the following commands in a terminal:
 
 ```
-wget "https://github.com/LRYMND/v-link/releases/download/{VERSION_NUMBER}/Install.sh"
+LATEST_RELEASE_URL=$(curl -s https://api.github.com/repos/BoostedMoose/v-link/releases/latest | grep "browser_download_url" | grep "Install.sh" | cut -d '"' -f 4)
+wget "$LATEST_RELEASE_URL" -O Install.sh
 sudo chmod +x Install.sh
 sudo ./Install.sh
 ```
@@ -65,7 +66,7 @@ python -m venv venv
 source /home/$USER/v-link/venv/bin/activate
 pip install -r requirements.txt
 cd frontend
-npm i & npm run build
+npm i && npm run build
 
 cd /home/$USER/v-link/frontend
 npm run vite
@@ -75,8 +76,8 @@ python V-Link.py --vite
 ```
 
 ```
-Node v18.12.1
-NPM 8.19.2
+Node v22.17.1
+NPM 10.9.2
 ```
 
 ## Further setup
@@ -93,7 +94,7 @@ sudo ip link set can2 type can bitrate 125000
 sudo ip link set up can2
 ```
 
-Enabling uiinput & vcan:
+Enabling uinput & vcan:
 
 ```
 sudo modprobe uinput
@@ -104,6 +105,8 @@ Rules for /etc/udev/rules.d/42-v-link.rules:
 
 ```
 SUBSYSTEM=="usb", ATTR{idVendor}=="1314", ATTR{idProduct}=="152*", MODE="0660", GROUP="plugdev"
+SUBSYSTEM=="net", ACTION=="add", KERNELS=="spi0.1", NAME="can1"
+SUBSYSTEM=="net", ACTION=="add", KERNELS=="spi0.2", NAME="can2"
 KERNEL=="ttyS0", MODE="0660", GROUP="plugdev"
 KERNEL=="uinput", MODE="0660", GROUP="plugdev"
 ```
@@ -113,23 +116,23 @@ KERNEL=="uinput", MODE="0660", GROUP="plugdev"
 These are the entries for /boot/firmware/config.txt:
 
 ```
-[V-LINK RPi3]
+[V-LINK RPi5]
 
 #Enable GPIO 0&1
 disable_poe_fan=1
 force_eeprom_read=0
 
 #Enable devicetree overlays
-dtoverlay=disable-bt
-enable_uart=1
-
+dtparam=spi=on
 dtparam=i2c_arm=on
+
 dtoverlay=v-link
+dtparam=uart0=on
+dtoverlay=uart2-pi5
 dtoverlay=mcp2515-can1,oscillator=16000000,interrupt=24
 dtoverlay=mcp2515-can2,oscillator=16000000,interrupt=22
 
 #Configure IGN logic
-dtoverlay=pi3-disable-bt
 dtoverlay=gpio-poweroff,gpiopin=0
 
 #No Splash on boot
@@ -154,7 +157,6 @@ dtoverlay=mcp2515-can1,oscillator=16000000,interrupt=24
 dtoverlay=mcp2515-can2,oscillator=16000000,interrupt=22
 
 #Configure IGN logic
-dtoverlay=pi3-disable-bt
 dtoverlay=gpio-poweroff,gpiopin=0
 
 #No Splash on boot
@@ -162,7 +164,7 @@ disable_splash=1
 ```
 
 ```
-[V-LINK RPi5]
+[V-LINK RPi3]
 
 #Enable GPIO 0&1
 disable_poe_fan=1
@@ -174,8 +176,7 @@ enable_uart=1
 dtparam=i2c_arm=on
 
 dtoverlay=v-link
-dtparam=uart0=on
-dtoverlay=uart2-pi5
+dtoverlay=uart3
 dtoverlay=mcp2515-can1,oscillator=16000000,interrupt=24
 dtoverlay=mcp2515-can2,oscillator=16000000,interrupt=22
 
@@ -202,7 +203,7 @@ The Backend serves the frontend and handles low-level communication with the Ras
 
 Communication between the backend and frontend is done through Socket.IO.
 
-If you make any changes to the frontend, you will see them directly when you run the app with the --vite flag. However, testing your app in a production environment requires bundling it. You can find a handy script in the .dev folder of the repository. Using it will bundle your files into a .zip located in v-link/dist. You can then use this .zip to overwrite the files of the installed app in ~/v-link, as described above.
+If you make any changes to the frontend, you will see them directly when you run the app with the --vite flag. However, running your modified app in a production environment requires bundling it. You can find a handy script in the .dev folder of the repository. Using it will bundle your files into a .zip located in v-link/dist. You can then use this .zip to overwrite the files of the installed app in ~/v-link, as described above.
 
 # Uninstalling
 
