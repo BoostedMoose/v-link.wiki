@@ -1,6 +1,6 @@
 ![Banner](images/wiki.png?raw=true "Banner")
 
 ## Welcome to the V-Link Wiki.
-Here you can find detailed installation instructions, tips for modifying the app and general information around the project.
+Here you can find information about this Repository.
 
-To navigate through the wiki, simply use the sidebar.
+A full [documentation](https://www.boostedmoose.de/docs) can be found on our Homepage.
