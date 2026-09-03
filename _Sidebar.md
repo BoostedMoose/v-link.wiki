@@ -8,6 +8,7 @@
 
 <details>
 <summary>&nbsp;&nbsp;&nbsp;<a href="https://github.com/BoostedMoose/v-link/wiki/Modules">Modules</a></summary>
+
 * [Media](https://github.com/BoostedMoose/v-link/wiki/Media)
 * [Rear camera](https://github.com/BoostedMoose/v-link/wiki/Rear-Camera)
 * [Carplay](https://github.com/BoostedMoose/v-link/wiki/Carplay)
