@@ -101,6 +101,106 @@ The preview seeds the Zustand store from `backend/config/app.json` and does not 
 - Backend reverse events and real GPIO power control are unavailable.
 - Socket connection errors are expected when no backend is running.
 
+## Developing on another computer while running the app on the Raspberry Pi
+
+You can keep the source checkout and Vite development server on a separate development computer while the Raspberry Pi runs the Python backend and Chromium. Keep the Carlinkit dongle, V-Link HAT, and other hardware connected to the Pi. View and interact with its browser using VNC or a directly connected display.
+
+| Machine | Runs |
+| --- | --- |
+| Development computer | Source checkout, Node.js/npm, Vite, SSH client, optional VNC viewer |
+| Raspberry Pi | Python backend, Chromium, CarPlay USB connection, vehicle hardware, optional VNC server |
+
+Frontend edits on the development computer appear in the Pi browser through Vite's live updates. Editing and frontend builds run on the development computer; the Pi still decodes and renders CarPlay.
+
+### 1. Prepare the development checkout
+
+Set up the Pi using the installation instructions above and enable SSH access. Enable VNC as well if you want to access its desktop remotely.
+
+Install Git, Node.js with npm, an SSH client, and your preferred editor on the development computer using the installation method for its operating system. Adjust paths to suit your environment.
+
+Clone the repository, or use an existing checkout:
+
+```bash
+mkdir -p ~/Development
+git clone https://github.com/BoostedMoose/v-link.git ~/Development/v-link
+cd ~/Development/v-link/frontend
+npm ci
+```
+
+Use your preferred editor to work on this checkout.
+
+> You can also use VS Code Remote SSH to develop directly on the Pi. In that setup, Vite and development commands run on the Pi, so the reverse SSH tunnel below is not needed.
+
+Keep the frontend and Pi backend on compatible branches or revisions. Python/backend changes must also be copied or pulled onto the Pi before testing them there.
+
+#### Git dependencies with npm 12 or newer
+
+npm 12 blocks Git dependencies by default. V-Link currently uses Git sources for `node-carplay` and `pcm-ringbuf-player`, and `node-carplay` also depends on the Git-hosted `node-microphone` fork.
+
+The `allow-git` setting accepts only `none`, `root`, or `all`; it does not support an allowlist of repositories. `root` allows only Git dependencies declared directly by this frontend project, so it is not sufficient for the current transitive dependency.
+
+If installation fails with `EALLOWGIT`, review the Git sources and commit hashes in `frontend/package-lock.json`. For a checkout whose dependencies you trust, allow Git fetching for this installation only:
+
+```bash
+npm ci --allow-git=all
+```
+
+### 2. Start Vite on the development computer
+
+In a terminal on the development computer, run:
+
+```bash
+cd ~/Development/v-link/frontend
+npm run vite -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Leave this terminal running. `--strictPort` ensures Vite uses port 5173 instead of silently choosing another port.
+
+### 3. Open a reverse SSH tunnel to the Pi
+
+Stop any Vite server running on the Pi so its port 5173 is available. In a second terminal on the development computer, run:
+
+```bash
+ssh -N -o ExitOnForwardFailure=yes -R 127.0.0.1:5173:127.0.0.1:5173 pi-user@pi-host
+```
+
+Replace `pi-user` with your Pi username and `pi-host` with its hostname or IP address.
+
+The `-R` option makes the Pi's loopback port 5173 forward to the development computer's Vite server. The tunnel also carries Vite's live-update connection.
+
+**After authentication, SSH normally stays silent.** The `-N` option keeps the tunnel open without starting a remote shell. Leave this terminal running; press Ctrl+C to close the tunnel. Add `-v` to the SSH command if you need connection diagnostics.
+
+### 4. Run V-Link on the Pi
+
+Stop any existing V-Link instance before starting another. On the Pi, run:
+
+```bash
+cd ~/v-link
+python3 V-Link.py --vite
+```
+
+This starts the Pi backend on port 4001 and opens Chromium at `http://localhost:5173`. That page is served by Vite on the development computer through the reverse tunnel. Its backend connections to `localhost:4001` reach the Pi, and WebUSB accesses the dongle attached to the Pi. Authorize the dongle in Chromium if prompted.
+
+Use the normal app URL, `http://localhost:5173`, rather than `/vlink-preview.html`, for this setup. The standalone preview is intended for interface work without the normal backend connection.
+
+### Checking the connection
+
+On the **development computer**, check that Vite is responding:
+
+```bash
+curl -I http://127.0.0.1:5173
+```
+
+On the **Pi**, run the same command to check the forwarded connection:
+
+```bash
+curl -I http://127.0.0.1:5173
+```
+
+Both should return an HTTP response from Vite. If only the development computer check works, inspect the SSH terminal for forwarding errors and confirm no other server occupies port 5173 on the Pi. If the page loads but backend data is missing, confirm V-Link is running on the Pi and inspect its terminal output.
+
+Frontend file changes are served directly from the development checkout; no production build is needed during development. Closing either Vite or the SSH tunnel interrupts this development connection.
+
 ## Further setup
 
 When installing everything manually you need to set up certain features. Below you can find a list of commands to enable all necessary ports and access rights:
