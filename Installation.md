@@ -131,7 +131,14 @@ Use your preferred editor to work on this checkout.
 
 > You can also use VS Code Remote SSH to develop directly on the Pi. In that setup, Vite and development commands run on the Pi, so the reverse SSH tunnel below is not needed.
 
-Keep the frontend and Pi backend on compatible branches or revisions. Python/backend changes must also be copied or pulled onto the Pi before testing them there.
+Keep the frontend and Pi backend on compatible branches or revisions. After starting V-Link on the Pi (step 4), run the manual sync helper from the development checkout to test Python changes. If the app is stopped, add `--no-restart` to sync the sources, then start it manually in a Pi desktop terminal:
+
+```bash
+python3 development/sync-backend.py pi-user@pi-host --dry-run
+python3 development/sync-backend.py pi-user@pi-host
+```
+
+The helper uses SSH and rsync to mirror `backend/` and `updater/`, copy the backend launcher and version metadata, validate Python syntax, and request a V-Link restart. Removed source files are also removed from the mirrored directories on the Pi. Install rsync on both machines. Use `--remote-dir /path/to/v-link` for another installation, or `--no-restart` to restart manually afterward. Restarting also restarts Chromium and CarPlay. If `requirements.txt` changed, the helper prints the dependency installation command and skips the restart. See [development tools](https://github.com/BoostedMoose/v-link/blob/master/development/README.md) for details.
 
 #### Git dependencies with npm 12 or newer
 
